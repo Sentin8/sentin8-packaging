@@ -15,7 +15,7 @@ Two packaging models exist by design:
 
 - **Dev/source installs** - repo checkouts with per-repo `target/`
   binaries (the split's source-of-truth model; captain resolves
-  binaries via `SENTIN8_CAPTAIN_BINARY_PREFIX` colon chains).
+  binaries via enrollment-recorded paths (BINPATH-1: `captain:binary:{service_type}`).
 - **Deb installs** - FHS-fixed locations (`/usr/bin/`,
   `/usr/share/sentin8/`, `/etc/sentin8/`, `/var/{lib,log}/sentin8/`)
   driven by `manifest.yaml` (the single source of truth for the split).
@@ -125,9 +125,9 @@ graph LR
 ```
 
 **Un-packaged (dev/source) installs use a host policy instead.** A
-source checkout spawns through `SENTIN8_CAPTAIN_BINARY_PREFIX` or
-`cargo run`; cargo writes a fresh inode per build, so no per-file xattr
-survives, and a `cargo run` path cannot be pre-cap'd at all. The correct
+source checkout spawns through enrollment-recorded binary paths
+(BINPATH-1); cargo writes a fresh inode per build, so no per-file xattr
+survives. The correct
 dev mechanism is machine policy, which is inode-independent:
 
 ```bash
