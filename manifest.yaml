@@ -58,6 +58,7 @@ packages:
       - sentin8-proxy
       - sentin8-web
       - sentin8-post
+      - sentin8-sms
       - sentin8-stat
       - sentin8-func
       - sentin8-cron
