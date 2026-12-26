@@ -28,4 +28,4 @@ lint: manifest-check ## static checks
 	@test -f manifest.yaml || { echo "ERROR: manifest.yaml missing" >&2; exit 1; }
 
 clean: ## remove .run .run/logs .tmp (packaging is source-only)
-	@rm -rf .run .run/logs .tmp
+	@rm -rf logs tmp .tmp
