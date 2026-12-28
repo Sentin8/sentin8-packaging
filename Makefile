@@ -7,7 +7,7 @@
 #
 # Self-contained dev controls for THIS packaging. Sources the root .env for
 # fleet env, guarantees the dev infra, and uses an ABSOLUTE
-# (BINPATH-1) binary paths are enrollment-recorded (captain:binary:{type}).
+# binary paths are enrollment-recorded (captain:binary:{type}).
 SHELL := /bin/bash
 
 .PHONY: help deb manifest-check lint clean

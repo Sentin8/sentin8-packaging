@@ -15,7 +15,7 @@ Two packaging models exist by design:
 
 - **Dev/source installs** - repo checkouts with per-repo `target/`
   binaries (the split's source-of-truth model; captain resolves
-  binaries via enrollment-recorded paths (BINPATH-1: `captain:binary:{service_type}`).
+  binaries via enrollment-recorded paths (`captain:binary:{service_type}`).
 - **Deb installs** - FHS-fixed locations (`/usr/bin/`,
   `/usr/share/sentin8/`, `/etc/sentin8/`, `/var/{lib,log}/sentin8/`)
   driven by `manifest.yaml` (the single source of truth for the split).
@@ -75,7 +75,7 @@ The deb is what an OpenTofu module installs on a provisioned machine:
    machine, honors placement (`SENTIN8_CAPTAIN_EDGE_IP` when this is the
    edge), and joins the fleet - the registry is the only rendezvous.
 
-### 4.1 Ingress bind privilege (PORTBIND-1)
+### 4.1 Ingress bind privilege
 
 The ingress is the only process on a fleet machine that binds a port
 below 1024: `sentin8-proxy` holds `:443` (the L4/L7 ingress) and, when
@@ -126,7 +126,7 @@ graph LR
 
 **Un-packaged (dev/source) installs use a host policy instead.** A
 source checkout spawns through enrollment-recorded binary paths
-(BINPATH-1); cargo writes a fresh inode per build, so no per-file xattr
+; cargo writes a fresh inode per build, so no per-file xattr
 survives. The correct
 dev mechanism is machine policy, which is inode-independent:
 
@@ -190,7 +190,7 @@ port.
 - Lintian + `dpkg-deb --info` smoke on built debs.
 - Install test in a container: postinst user/dir creation, service unit
   presence, `sentin8-cli` on PATH.
-- **Ingress-bind assertion (PORTBIND-1)**: the unit's
+- **Ingress-bind assertion**: the unit's
   `CapabilityBoundingSet`/`AmbientCapabilities` carry
   `CAP_NET_BIND_SERVICE`, and an install test starts the unit as
   `User=sentin8` and asserts `sentin8-proxy` holds `:443` with
